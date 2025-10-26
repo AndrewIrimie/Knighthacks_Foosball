@@ -14,13 +14,8 @@ public class Stick : MonoBehaviour
     public float currentHorizontal = 0;
     private float originalHorizontal;
 
-
-    int test = 0;
-    int max = 20;
-    float testPush = 0;
     [Range(0.0f, 0.5f)]
     public float pushSpeed;
-    private bool forwarding = true;
     // Start is called before the first frame update
     void Start()
     {
@@ -30,32 +25,12 @@ public class Stick : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if(test == max)
-        //{
-        //    test = 0;
-        //    Spin(true);
-        //    Push(testPush);
-        //    testPush += forwarding ? pushSpeed : -pushSpeed;
-        //    if(testPush >= maxHorizontal)
-        //    {
-        //        forwarding = false;
-        //        testPush = maxHorizontal;
-        //    }
-        //    if (testPush <= minHorizontal)
-        //    {
-        //        forwarding = true;
-        //        testPush = minHorizontal;
-        //    }
-        //}
-        //else
-        //{
-        //    test++;
-        //}
+
     }
 
-    public void Push(float amount)
+    public void Push(float amount, bool ai)
     {
-        currentHorizontal = GetHorizontal(amount);
+        currentHorizontal = GetHorizontal(amount, ai);
         if(currentHorizontal < minHorizontal)
         {
             currentHorizontal = minHorizontal;
@@ -66,9 +41,9 @@ public class Stick : MonoBehaviour
         }
         transform.position = new(originalHorizontal + currentHorizontal, transform.position.y, transform.position.z);
     }
-    private float GetHorizontal(float input)
+    private float GetHorizontal(float input, bool ai)
     {
-        return (input / 40) * (maxHorizontal - minHorizontal);
+        return (input / (ai ? 40 : 5)) * (maxHorizontal - minHorizontal);
     }
 
 
