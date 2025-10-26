@@ -120,7 +120,7 @@ public class RedBot : MonoBehaviour
         int dirMove = xDist > 0 ? -1 : 1;
         //if (xDist < 0.005) dirMove = 0;
         float pushAmount = dirMove + ((sticks[0].currentHorizontal * 40) / (sticks[stick].maxHorizontal - sticks[stick].minHorizontal));
-        sticks[stick].Push(pushAmount);
+        sticks[stick].Push(pushAmount, true);
 
     }
     void SpinIfClose(int stick)
